@@ -8,6 +8,7 @@ import {
   FaReact,
   FaVuejs,
   FaPython,
+  FaJava,
   FaDocker,
   FaLinux,
   FaGitAlt,
@@ -16,20 +17,31 @@ import {
   FaArrowAltCircleDown,
 } from "react-icons/fa";
 import { PiFileSqlFill } from "react-icons/pi";
-import { SiNginx, SiExpress, SiTypescript, SiDjango } from "react-icons/si";
+import {
+  SiNginx,
+  SiExpress,
+  SiTypescript,
+  SiDjango,
+  SiSpringboot,
+  SiFastapi,
+} from "react-icons/si";
 import { RiTailwindCssFill, RiNextjsFill } from "react-icons/ri";
-import { FaAngleDown } from "react-icons/fa6";
+import { FaAngleDown, FaGolang } from "react-icons/fa6";
 import Pdf from '../path/CV.pdf'
 import '../styles/movements.css'
 
 const TECHNOLOGIES = [
+  { icon: FaJava, name: 'Java 21' },
+  { icon: SiSpringboot, name: 'Spring Boot' },
+  { icon: FaGolang, name: 'Go (Golang)' },
+  { icon: FaPython, name: 'Python' },
+  { icon: SiFastapi, name: 'FastAPI' },
+  { icon: SiDjango, name: 'Django' },
   { icon: FaSymfony, name: 'Symfony' },
   { icon: TbBrandLaravel, name: 'Laravel' },
   { icon: FaPhp, name: 'PHP' },
-  { icon: FaJs, name: 'JavaScript' },
   { icon: SiTypescript, name: 'TypeScript' },
-  { icon: FaPython, name: 'Python' },
-  { icon: SiDjango, name: 'Django' },
+  { icon: FaJs, name: 'JavaScript' },
   { icon: FaNodeJs, name: 'Node.js' },
   { icon: SiExpress, name: 'Express.js' },
   { icon: FaVuejs, name: 'Vue.js' },
