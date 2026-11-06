@@ -38,6 +38,7 @@ function App() {
     }
 
     const handleWheel = (event) => {
+      if (document.body.dataset.modalOpen === 'true') return
       event.preventDefault()
       if (event.deltaY < 0) {
         navigateByDirection(-1)
@@ -47,6 +48,7 @@ function App() {
     }
 
     const handleKeyDown = (event) => {
+      if (document.body.dataset.modalOpen === 'true') return
       if (event.key === 'ArrowUp') {
         event.preventDefault()
         navigateByDirection(-1)
@@ -57,14 +59,20 @@ function App() {
     }
 
     const handleTouchStart = (event) => {
+      if (document.body.dataset.modalOpen === 'true') return
       touchStartY.current = event.touches[0].clientY
     }
 
     const handleTouchMove = (event) => {
+      if (document.body.dataset.modalOpen === 'true') return
       event.preventDefault()
     }
 
     const handleTouchEnd = (event) => {
+      if (document.body.dataset.modalOpen === 'true') {
+        touchStartY.current = null
+        return
+      }
       if (touchStartY.current === null) return
       const deltaY = touchStartY.current - event.changedTouches[0].clientY
       if (Math.abs(deltaY) > 25) {
