@@ -4,10 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "predev": "rm -rf node_modules/.vite-temp node_modules/.vite && (node -e \"Promise.all([import('./vite.config.js'),import('react'),import('react-dom'),import('react-icons/fa'),import('react-icons/fa6'),import('react-icons/si')]).catch(()=>process.exit(1))\" || (echo '[self-heal] Reinstalando node_modules limpios...' && mkdir -p node_modules && find node_modules -mindepth 1 -maxdepth 1 -exec rm -rf {} + && npm install --no-audit --no-fund))",
+    "dev": "vite --configLoader native",
+    "build": "vite build --configLoader native",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview --configLoader native"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.0.11",
